@@ -1,0 +1,59 @@
+<aside class="sidebar" [class.open]="isOpen">
+
+    <a class="brand" routerLink="/todos" (click)="navigate.emit()">
+        <span class="brand-icon"></span>
+        <span>TaskFlow</span>
+    </a>
+
+    <button class="create-button">
+        <span>+</span>
+        Create new todo
+    </button>
+
+    <div class="nav-section">
+        <p class="section-title">WORKSPACE</p>
+
+        <a routerLink="/todos" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+            (click)="navigate-emit()">
+            <span>▦</span> All todos
+        </a>
+
+        <a routerLink="/reminders" (click)="navigate.emit()">
+            <span>◷</span> Reminders
+        </a>
+
+        <a routerLink="/pinned" (click)="navigate.emit()">
+            <span>⌖</span> Pinned
+        </a>
+    </div>
+
+    <div class="nav-section">
+        <p class="section-title">ORGANIZE</p>
+
+        <a routerLink="/labels" (click)="navigate-emit()">
+            <span>◇</span> Labels
+        </a>
+
+        <a routerLink="/archive" (click)="naviget.emit()">
+            <span>▣</span> Archive
+        </a>
+
+        <a routerLink="/trash" (click)="navigate.emit()">
+            <span>⌫</span> Trash
+        </a>
+    </div>
+
+    <div class="sidebar-bottom">
+        <a routerLink="/settings" (click)="navigate.emit()">
+            <span>⚙</span> Settings
+        </a>
+
+        <div class="user-profile">
+            <div class="avatar">U</div>
+            <div>
+                <strong>Your Account</strong>
+                <small>Personal Workspace</small>
+            </div>
+        </div>
+    </div>
+</aside>

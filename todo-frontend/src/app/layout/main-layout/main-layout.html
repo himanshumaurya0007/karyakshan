@@ -1,0 +1,17 @@
+<div class="" app-layout>
+
+    <div class="sidebar-overlay" [class.visible]="sidebarOpen" (click)="closeSidebar()">
+    </div>
+
+    <app-sidebar [isOpen]="sidebarOpen" (navigate)="closeSidebar()">
+    </app-sidebar>
+
+    <div class="main-section">
+        <app-header (menuToggle)="toggleSection()">
+        </app-header>
+
+        <main class="page-content">
+            <router-outlet />
+        </main>
+    </div>
+</div>

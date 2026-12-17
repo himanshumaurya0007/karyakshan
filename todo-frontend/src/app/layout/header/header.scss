@@ -1,0 +1,95 @@
+:host {
+    display: block;
+}
+
+.topbar {
+    height: 76px;
+    padding: 0 32px;
+    background: #fff;
+    border-bottom: 1px solid #ececf1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(480px, 100%);
+    padding: 11px 15px;
+    background: #f6f6f9;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #999;
+}
+
+.search-box:focus-within {
+    border-color: #6558d3;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: #333;
+}
+
+.shortcut {
+    font-size: 11px;
+}
+
+.header-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icon-button,
+.menu-button {
+    border: none;
+    background: transparent;
+    color: #686879;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.header-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e8e4ff;
+    color: #6558d3;
+    font-weight: 700;
+}
+
+.menu-button {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        height: 65px;
+        padding: 0 15px;
+        gap: 12px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .shortcut,
+    .header-actions .icon-button {
+        display: none;
+    }
+
+    .search-box {
+        padding: 10px;
+    }
+}
