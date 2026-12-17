@@ -1,5 +1,7 @@
+
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
 import { Sidebar } from '../sidebar/sidebar';
 import { Header } from '../header/header';
 
@@ -7,10 +9,11 @@ import { Header } from '../header/header';
   selector: 'app-main-layout',
   standalone: true,
   imports: [RouterOutlet, Sidebar, Header],
-  styleUrl: './main-layout.scss',
   templateUrl: './main-layout.html',
+  styleUrl: './main-layout.scss',
 })
 export class MainLayout {
+
   sidebarOpen = false;
 
   toggleSidebar(): void {

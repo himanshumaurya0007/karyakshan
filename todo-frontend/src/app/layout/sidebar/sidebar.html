@@ -1,7 +1,7 @@
 <aside class="sidebar" [class.open]="isOpen">
 
     <a class="brand" routerLink="/todos" (click)="navigate.emit()">
-        <span class="brand-icon"></span>
+        <span class="brand-icon">✓</span>
         <span>TaskFlow</span>
     </a>
 
@@ -13,8 +13,8 @@
     <div class="nav-section">
         <p class="section-title">WORKSPACE</p>
 
-        <a routerLink="/todos" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
-            (click)="navigate-emit()">
+        <a routerLink="/todos" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+            (click)="navigate.emit()">
             <span>▦</span> All todos
         </a>
 
@@ -30,11 +30,11 @@
     <div class="nav-section">
         <p class="section-title">ORGANIZE</p>
 
-        <a routerLink="/labels" (click)="navigate-emit()">
+        <a routerLink="/labels" (click)="navigate.emit()">
             <span>◇</span> Labels
         </a>
 
-        <a routerLink="/archive" (click)="naviget.emit()">
+        <a routerLink="/archive" (click)="navigate.emit()">
             <span>▣</span> Archive
         </a>
 
@@ -52,8 +52,9 @@
             <div class="avatar">U</div>
             <div>
                 <strong>Your Account</strong>
-                <small>Personal Workspace</small>
+                <small>Personal workspace</small>
             </div>
         </div>
     </div>
+
 </aside>

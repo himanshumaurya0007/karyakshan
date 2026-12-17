@@ -1,1 +1,169 @@
-<p>todo-dashboard works!</p>
+<section class="dashboard">
+
+    <!-- Dashboard heading -->
+    <div class="dashboard-heading">
+
+        <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h1>My Todos</h1>
+            <p class="subtitle">
+                Organize your thoughts and get things done.
+            </p>
+        </div>
+
+        <button class="add-button" (click)="openCreateModal()">
+            <span>+</span> New Todo
+        </button>
+
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+
+        <div class="todo-count">
+            <strong>{{ todos().length }}</strong> todos
+        </div>
+
+        <div class="toolbar-actions">
+
+            <select [value]="sortBy()" (change)="changeSort($any($event.target).value)">
+
+                <option value="updatedAt">Recently modified</option>
+                <option value="createdAt">Recently created</option>
+
+            </select>
+
+            <div class="view-switch">
+
+                <button [class.selected]="viewMode() === 'grid'" (click)="changeView('grid')" aria-label="Grid view">
+                    ▦
+                </button>
+
+                <button [class.selected]="viewMode() === 'list'" (click)="changeView('list')" aria-label="List view">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Todo cards -->
+    <div class="todo-container" [class.list-view]="viewMode() === 'list'">
+
+        @for (todo of sortedTodos(); track todo.id) {
+
+        <app-todo-card [todo]="todo" [view]="viewMode()" (edit)="openEditModal($event)" (delete)="deleteTodo($event)">
+        </app-todo-card>
+
+        } @empty {
+
+        <div class="empty-state">
+            <h3>No todos yet</h3>
+            <p>Create your first todo to get started.</p>
+        </div>
+
+        }
+
+    </div>
+
+</section>
+
+
+<!-- Create Todo Modal -->
+@if (isModalOpen()) {
+
+<div class="modal-overlay" (click)="closeModal()">
+
+    <div class="todo-modal" (click)="$event.stopPropagation()">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>{{ editingTodoId() !== null ? 'Edit Todo' : 'Create a Todo' }}</h2>
+                <p>
+                    {{ editingTodoId() !== null
+                    ? 'Update your todo details.'
+                    : 'Add something you want to accomplish.' }}
+                </p>
+            </div>
+
+            <button type="button" class="close-button" (click)="closeModal()" aria-label="Close modal">
+                ✕
+            </button>
+
+        </div>
+
+        <form [formGroup]="todoForm" (ngSubmit)="saveTodo()">
+
+            <!-- Title -->
+            <div class="form-group">
+
+                <label for="todo-title">Title *</label>
+
+                <input id="todo-title" type="text" formControlName="title" placeholder="What needs to be done?"
+                    maxlength="100" autofocus />
+
+                @if (
+                todoForm.controls.title.touched &&
+                todoForm.controls.title.hasError('required')
+                ) {
+                <small class="error-message">
+                    Todo title is required.
+                </small>
+                }
+
+                @if (todoForm.controls.title.hasError('maxlength')) {
+                <small class="error-message">
+                    Title cannot exceed 100 characters.
+                </small>
+                }
+
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+
+                <label for="todo-description">Description</label>
+
+                <textarea id="todo-description" formControlName="description" placeholder="Add more details..." rows="4"
+                    maxlength="1000">
+          </textarea>
+
+            </div>
+
+            <!-- Labels -->
+            <div class="form-group">
+
+                <label for="todo-labels">Labels</label>
+
+                <input id="todo-labels" type="text" formControlName="labels"
+                    placeholder="Development, Personal, Important" />
+
+                <small class="helper-text">
+                    Separate multiple labels using commas.
+                </small>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-button" (click)="closeModal()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-button">
+                    {{ editingTodoId() !== null ? 'Save Changes' : 'Create Todo' }}
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+}

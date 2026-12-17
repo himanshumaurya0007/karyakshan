@@ -2,13 +2,14 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive],
   selector: 'app-sidebar',
   standalone: true,
-  styleUrl: './sidebar.scss',
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './sidebar.html',
+  styleUrl: './sidebar.scss',
 })
 export class Sidebar {
   @Input() isOpen = false;
+
   @Output() navigate = new EventEmitter<void>();
 }

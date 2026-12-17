@@ -1,0 +1,141 @@
+.todo-card {
+    background: #fff;
+    border: 1px solid #ececf1;
+    border-radius: 13px;
+    padding: 19px;
+    min-height: 185px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.2s ease;
+}
+
+.todo-card:hover {
+    border-color: #c7c0fa;
+    transform: translate(-2px);
+    box-shadow: 0 5px 18px rgb(40 35 90 / 5%);
+}
+
+.card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.card-top h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #29283b;
+    font-weight: 650;
+}
+
+.pin-icon {
+    font-size: 13px;
+}
+
+.description {
+    color: #888797;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: auto;
+}
+
+.label {
+    padding: 5px 9px;
+    background-color: #f0edff;
+    color: #6558d3;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.card-footer {
+    border-top: 1px solid #f0f0f3;
+    padding-top: 12px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.card-footer span {
+    color: #aaa9b5;
+    font-size: 10px;
+}
+
+.todo-card.list-card {
+    min-height: auto;
+    display: block;
+}
+
+.list-card .card-footer {
+    margin-top: 12px;
+}
+
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-button {
+    border: none;
+    background: transparent;
+    color: #9291a0;
+    font-size: 19px;
+    padding: 5px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: 0.2s;
+
+    &:hover {
+        background: #f0edff;
+        color: #6558d3;
+    }
+}
+
+.todo-card:hover .edit-button {
+    opacity: 1;
+}
+
+/* Keep edit accessible on touch devices */
+@media (hover: none) {
+    .edit-button {
+        opacity: 1;
+    }
+}
+
+/* Keep delete accessible on touch devices */
+.delete-button {
+    border: none;
+    background: transparent;
+    color: #9291a0;
+    font-size: 17px;
+    padding: 5px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: 0.2s;
+
+    &:hover {
+        background: #fff0f0;
+        color: #dc3545;
+    }
+}
+
+.todo-card:hover .delete-button {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .delete-button {
+        opacity: 1;
+    }
+}

@@ -1,0 +1,81 @@
+<section class="trash-page">
+
+    <div class="trash-heading">
+
+        <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h1>Trash</h1>
+            <p class="subtitle">
+                Deleted todos are kept for 30 days before permanent deletion.
+            </p>
+        </div>
+
+        @if (trash().length > 0) {
+        <button class="empty-trash-button" (click)="emptyTrash()">
+            Empty Trash
+        </button>
+        }
+
+    </div>
+
+    <div class="trash-count">
+        {{ trashedCount() }} deleted todos
+    </div>
+
+    <div class="trash-list">
+
+        @for (todo of trash(); track todo.id) {
+
+        <article class="trash-card">
+
+            <div class="trash-info">
+
+                <h3>{{ todo.title }}</h3>
+
+                <p>{{ todo.description }}</p>
+
+                <div class="trash-meta">
+                    <span>
+                        Deleted {{ todo.deletedAt | date:'mediumDate' }}
+                    </span>
+
+                    <span>
+                        {{ getRemainingDays(todo.deletedAt) }} days remaining
+                    </span>
+                </div>
+
+                <div class="trash-labels">
+                    @for (label of todo.labels; track label) {
+                    <span>{{ label }}</span>
+                    }
+                </div>
+
+            </div>
+
+            <div class="trash-actions">
+
+                <button class="restore-button" (click)="restoreTodo(todo.id)">
+                    ↶ Restore
+                </button>
+
+                <button class="permanent-delete-button" (click)="permanentlyDelete(todo.id)">
+                    Delete permanently
+                </button>
+
+            </div>
+
+        </article>
+
+        } @empty {
+
+        <div class="empty-state">
+            <div class="empty-icon">🗑</div>
+            <h3>Trash is empty</h3>
+            <p>Todos you delete will appear here.</p>
+        </div>
+
+        }
+
+    </div>
+
+</section>

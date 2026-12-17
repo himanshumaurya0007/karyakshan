@@ -1,24 +1,29 @@
 <header class="topbar">
 
-    <button class="menu-button" aria-label="Toggle-navigation" (click)="menuToggle.emit()">
+    <button class="menu-button" aria-label="Toggle navigation" (click)="menuToggle.emit()">
         ☰
     </button>
 
     <div class="search-box">
         <span>⌕</span>
 
-        <input type="search" placceholder="Search Your todos..." aria-label="Search todos" (input)="onSearch($event)" />
+        <input type="search" placeholder="Search your todos..." aria-label="Search todos" (input)="onSearch($event)" />
 
         <span class="shortcut">Search</span>
     </div>
 
-    <div class="header-actions" <button class="icon-button" aria-label="Toggle theme">
-        ◐
+    <div class="header-actions">
+
+        <button class="icon-button" aria-label="Toggle theme">
+            ◐
         </button>
+
         <button class="icon-button" aria-label="Notifications">
             ♧
         </button>
 
         <div class="header-avatar">U</div>
+
     </div>
+
 </header>

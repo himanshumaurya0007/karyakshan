@@ -1,1 +1,52 @@
-<p>todo-card works!</p>
+<article class="todo-card" [class.list-card]="view === 'list'">
+
+
+    <div class="card-top">
+
+        <h3>{{ todo.title }}</h3>
+
+        <div class="card-actions">
+
+            @if (todo.isPinned) {
+            <span class="pin-icon" title="Pinned">📌</span>
+            }
+
+            <button type="button" class="edit-button" aria-label="Edit todo" title="Edit todo" (click)="onEdit()">
+                ✎
+            </button>
+
+            <button type="button" class="'delete-button" title="Move to Trash" aria-label="delete todo"
+                (click)="onDelete()">
+                🗑
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <p class="description">
+        {{ todo.description }}
+    </p>
+
+    <div class="labels">
+
+        @for (label of todo.labels; track label) {
+        <span class="label">{{ label }}</span>
+        }
+
+    </div>
+
+    <div class="card-footer">
+
+        <span>
+            Created {{ todo.createdAt | date:'mediumDate' }}
+        </span>
+
+        <span>
+            Updated {{ todo.updatedAt | date:'mediumDate' }}
+        </span>
+
+    </div>
+
+</article>
