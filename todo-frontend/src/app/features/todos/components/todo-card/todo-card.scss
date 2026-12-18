@@ -139,3 +139,22 @@
         opacity: 1;
     }
 }
+
+.pin-button {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+
+    &:hover {
+        background: #f1f5f9;
+    }
+
+    &.pinned {
+        color: #2563eb;
+        background: #eff6ff;
+    }
+}

@@ -1,0 +1,24 @@
+<section class="pinned-page">
+    <div class="page-header">
+        <div>
+            <h1>Pinned Todos</h1>
+            <p>Your important tasks in one place.</p>
+        </div>
+
+        <span>{{ pinnedTodos().length }}</span>
+    </div>
+
+    @if (pinnedTodos().length > 0) {
+    <div class="todo-grid">
+        @for (todo of pinnedTodos(); track todo.id) {
+        <app-todo-card [todo]="todo" view="grid" (pin)="togglePinTodo($event)" />
+        }
+    </div>
+    } @else {
+    <div class="empty-state">
+        <div class="empty-icon">📌</div>
+        <h2>No pinned todos yet</h2>
+        <p>Pin important todos to find them here quickly.</p>
+    </div>
+    }
+</section>

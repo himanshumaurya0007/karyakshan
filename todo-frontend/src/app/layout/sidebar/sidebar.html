@@ -41,6 +41,16 @@
         <a routerLink="/trash" (click)="navigate.emit()">
             <span>⌫</span> Trash
         </a>
+
+        <a routerLink="/pinned" routerLinkActive="active">
+            <span>📌</span>
+            <span>Pinned</span>
+        </a>
+
+        <a routerLink="/archive" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <span>📦</span>
+            <span>Archive></span>
+        </a>
     </div>
 
     <div class="sidebar-bottom">

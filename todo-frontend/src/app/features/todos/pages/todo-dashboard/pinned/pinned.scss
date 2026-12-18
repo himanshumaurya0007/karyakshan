@@ -1,0 +1,46 @@
+.pinned-page {
+    padding: 24px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+    }
+
+    p {
+        color: #64748b;
+        margin: 0;
+    }
+
+    span {
+        color: #2563eb;
+        font-weight: 600;
+    }
+}
+
+.todo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 70px 20px;
+    color: #64748b;
+
+
+    h2 {
+        color: #1e293b;
+    }
+}
+
+.empty-icon {
+    font-size: 40px;
+}

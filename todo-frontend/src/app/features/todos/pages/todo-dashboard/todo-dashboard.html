@@ -54,7 +54,8 @@
 
         @for (todo of sortedTodos(); track todo.id) {
 
-        <app-todo-card [todo]="todo" [view]="viewMode()" (edit)="openEditModal($event)" (delete)="deleteTodo($event)">
+        <app-todo-card [todo]="todo" [view]="viewMode()" (edit)="openEditModal($event)" (delete)="deleteTodo($event)"
+            (pin)="togglePinTodo($event)" (archive)="archiveTodo($event)">
         </app-todo-card>
 
         } @empty {

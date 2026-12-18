@@ -28,11 +28,18 @@ export class TodoDashboard {
   todos = this.todoService.todos;
 
   sortedTodos = computed(() => {
-    const sortField = this.sortBy();
+    return [...this.todoService.todos()].sort((a, b) => {
+      // Pinned todos first
+      if (a.isPinned !== b.isPinned) {
+        return Number(b.isPinned) - Number(a.isPinned);
+      }
 
-    return [...this.todos()].sort((a, b) =>
-      b[sortField].getTime() - a[sortField].getTime()
-    );
+      // Then sort by selected date
+      return (
+        b[this.sortBy()].getTime() -
+        a[this.sortBy()].getTime()
+      );
+    });
   });
 
   isModalOpen = signal(false);
@@ -131,5 +138,15 @@ export class TodoDashboard {
     if (!confirmed) return;
 
     this.todoService.deleteTodo(id);
+  }
+
+  //Pinned Mode
+  togglePinTodo(id: number): void {
+    this.todoService.togglePin(id);
+  }
+
+  //Archive Mode
+  archiveTodo(id: number): void {
+    this.todoService.archiveTodo(id);
   }
 }

@@ -6,6 +6,10 @@ import { TodoDashboard } from './features/todos/pages/todo-dashboard/todo-dashbo
 
 import { Trash } from './features/todos/pages/todo-dashboard/trash/trash';
 
+import { Pinned } from './features/todos/pages/todo-dashboard/pinned/pinned';
+
+import { Archive } from './features/todos/pages/todo-dashboard/archive/archive';
+
 export const routes: Routes = [
     {
         path: '',
@@ -23,6 +27,14 @@ export const routes: Routes = [
             {
                 path: 'trash',
                 component: Trash,
+            },
+            {
+                path: 'pinned',
+                component: Pinned
+            },
+            {
+                path: 'archive',
+                component: Archive
             },
         ],
     },

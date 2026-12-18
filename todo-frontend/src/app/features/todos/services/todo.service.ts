@@ -141,4 +141,47 @@ export class TodoService {
         this._trash.set([]);
     }
 
+    //Pinned tasks
+    togglePin(id: number): void {
+        this._todos.update(current =>
+            current.map(todo =>
+                todo.id === id
+                    ? {
+                        ...todo,
+                        isPinned: !todo.isPinned,
+                        updatedAt: new Date()
+                    }
+                    : todo
+            )
+        );
+    }
+
+    //Archive tasks
+    archiveTodo(id: number): void {
+        this._todos.update(current =>
+            current.map(todo =>
+                todo.id === id
+                    ? {
+                        ...todo,
+                        isArchived: true,
+                        updatedAt: new Date()
+                    }
+                    : todo
+            )
+        );
+    }
+
+    unarchiveTodo(id: number): void {
+        this._todos.update(current =>
+            current.map(todo =>
+                todo.id === id
+                    ? {
+                        ...todo,
+                        isArchived: false,
+                        updatedAt: new Date()
+                    }
+                    : todo
+            )
+        );
+    }
 }

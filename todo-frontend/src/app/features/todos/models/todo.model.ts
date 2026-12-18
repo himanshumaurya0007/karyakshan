@@ -5,6 +5,7 @@ export interface Todo {
     description: string;
     labels: string[];
     isPinned: boolean;
+    isArchived?: boolean;
     createdAt: Date;
     updatedAt: Date;
 }

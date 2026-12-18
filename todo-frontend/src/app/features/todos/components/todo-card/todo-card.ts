@@ -16,9 +16,15 @@ export class TodoCard {
 
   @Input() view: 'grid' | 'list' = 'grid';
 
+  @Input() isInArchive = false;
+
   @Output() edit = new EventEmitter<Todo>();
 
   @Output() delete = new EventEmitter<number>();
+
+  @Output() pin = new EventEmitter<number>();
+
+  @Output() archive = new EventEmitter<number>();
 
   onEdit(): void {
     this.edit.emit(this.todo);
@@ -26,5 +32,13 @@ export class TodoCard {
 
   onDelete(): void {
     this.delete.emit(this.todo.id);
+  }
+
+  onPin(): void {
+    this.pin.emit(this.todo.id);
+  }
+
+  onArchive(): void {
+    this.archive.emit(this.todo.id);
   }
 }

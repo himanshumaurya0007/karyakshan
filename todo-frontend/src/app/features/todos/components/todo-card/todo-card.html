@@ -20,6 +20,17 @@
                 🗑
             </button>
 
+            <button type="button" class="pin-button" [class.pinned]="todo.isPinned"
+                [title]="todo.isPinned ? 'Unpin Todo' : 'Pin Todo'"
+                [attr.aria-label]="todo.isPinned ? 'Unpin Todo' : 'Pin Todo'" (click)="onPin()">
+                {{ todo.isPinned ? '📌 Unpin' : '📍 Pin' }}
+            </button>
+
+            <button type="button" class="archive-button" [title]="isInArchive ? 'Unarchive Todo' : 'Archive Todo'"
+                (click)="onArchive()">
+                {{ isInArchive ? '📤 Unarchive' : '📦 Archive' }}
+            </button>
+
         </div>
 
     </div>

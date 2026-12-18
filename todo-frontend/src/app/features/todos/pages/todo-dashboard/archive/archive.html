@@ -1,0 +1,24 @@
+<section class="archive-page">
+    <div class="page-header">
+        <div>
+            <h1>Archive</h1>
+            <p>Your archived todos are atored here.</p>
+        </div>
+
+        <span>{{ archiveTodos().length }} archived</span>
+    </div>
+
+    @if (archiveTodos().length > 0) {
+    <div class="todo-grid">
+        @for (todo of archiveTodos(); track todo.id) {
+        <app-todo-card [todo]="todo" [isInArchive]="true" view="grid" (archive)="unarchiveTodo($event)" />
+        }
+    </div>
+    } @else {
+    <div class="empty-state">
+        <div class="empty-icon">📦</div>
+        <h2>Nothing archived yet</h2>
+        <p>Archived todos will appear here.</p>
+    </div>
+    }
+</section>
