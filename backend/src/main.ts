@@ -2,11 +2,27 @@ import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import helmet from 'helmet';
 import { ValidationPipe } from '@nestjs/common';
+import { NestExpressApplication } from '@nestjs/platform-express';
 
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(
+    AppModule,
+    {
+      bodyParser: false,
+    },
+  );
+
+  // Configure request body size limits.
+  app.useBodyParser('json', {
+    limit: '1mb',
+  });
+
+  app.useBodyParser('urlencoded', {
+    extended: true,
+    limit: '1mb',
+  });
 
   const configService = app.get(ConfigService);
   const port = configService.get<number>('app.port', 3000);
