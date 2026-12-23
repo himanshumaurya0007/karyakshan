@@ -1,6 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import helmet from 'helmet';
+import { ValidationPipe } from '@nestjs/common';
 
 import { AppModule } from './app.module.js';
 
@@ -25,6 +26,18 @@ async function bootstrap() {
     credentials: true,
     optionsSuccessStatus: 204
   });
+
+  // Apply validation and sanitization globally.
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+      transformOptions: {
+        enableImplicitConversion: false,
+      },
+    }),
+  );
 
   await app.listen(port);
 }
