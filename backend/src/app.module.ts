@@ -1,9 +1,20 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import configuration from './config/configuration.js';
+import { environmentValidationSchema } from './config/env.validation.js';
 
 @Module({
-  imports: [],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+      load: [configuration],
+      validationSchema: environmentValidationSchema,
+    }),
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
