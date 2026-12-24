@@ -8,5 +8,10 @@ export default () => ({
         .split(',')
         .map((origin) => origin.trim())
         .filter(Boolean),
+
+        rateLimit: {
+            ttl: Number(process.env.RATE_LIMIT_TTL ?? 60000),
+            limit: Number(process.env.RATE_LIMIT_LIMIT ?? 100),
+        },
     },
 });

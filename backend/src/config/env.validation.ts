@@ -10,5 +10,15 @@ export const environmentValidationSchema = Joi.object({
     .default(3000),
 
   CORS_ORIGINS: Joi.string()
-  .default('http://localhost:4200'),
+    .default('http://localhost:4200'),
+
+  RATE_LIMIT_TTL: Joi.number()
+    .integer()
+    .min(1000)
+    .default(60000),
+
+  RATE_LIMIT_LIMIT: Joi.number()
+    .integer()
+    .min(1)
+    .default(100),
 });
