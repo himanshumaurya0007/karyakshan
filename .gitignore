@@ -1,0 +1,7 @@
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Docker database files
+/docker-data/
