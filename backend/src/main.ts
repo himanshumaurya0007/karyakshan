@@ -55,6 +55,9 @@ async function bootstrap() {
     }),
   );
 
+  // Enable graceful shutdown and NestJS lifecycle hooks.
+  app.enableShutdownHooks();
+
   await app.listen(port);
 }
 await bootstrap();

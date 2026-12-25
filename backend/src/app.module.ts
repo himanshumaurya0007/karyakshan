@@ -3,6 +3,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 
+import { PrismaModule } from './prisma/prisma.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import configuration from './config/configuration.js';
@@ -16,6 +17,8 @@ import { environmentValidationSchema } from './config/env.validation.js';
       load: [configuration],
       validationSchema: environmentValidationSchema,
     }),
+
+    PrismaModule,
 
     ThrottlerModule.forRootAsync({
       imports: [ConfigModule],
