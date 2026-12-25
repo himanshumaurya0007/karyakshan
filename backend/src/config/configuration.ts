@@ -13,4 +13,12 @@ export default () => ({
       limit: Number(process.env.RATE_LIMIT_LIMIT ?? 100),
     },
   },
+
+  database: {
+    uri: process.env.DATABASE_URL ?? '',
+  },
+
+  redis: {
+    url: process.env.REDIS_URL || undefined,
+  },
 });
